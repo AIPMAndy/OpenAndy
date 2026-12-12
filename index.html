@@ -1,213 +1,301 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenAndy · 把我自己开源</title>
-<meta name="description" content="OpenAndy：把我自己开源。经历、判断、错和代价，都在这里。基于 AI酋长Andy 2026-11-07 公开自述，数字未审计，不承诺收益。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="OpenAndy · Choices and trade-offs">OpenAndy · 经历、判断与代价</title>
+<meta name="description" content="从绿皮火车到副总裁。按时间线阅读 Andy 的公开自述、九条工作原则和五份方法手册。个人经历未经独立审计。">
+<meta name="theme-color" content="#f8f4e9">
+<meta name="author" content="Andy">
 <link rel="canonical" href="https://aipmandy.github.io/OpenAndy/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpenAndy · 把我自己开源">
-<meta property="og:description" content="经历、判断、错和代价，都在这里。人能看，AI 也能读。">
+<meta property="og:title" content="OpenAndy · 经历、判断与代价">
+<meta property="og:site_name" content="OpenAndy">
 <meta property="og:url" content="https://aipmandy.github.io/OpenAndy/">
+<meta property="og:description" content="从绿皮火车到副总裁。按时间线阅读 Andy 的公开自述、九条工作原则和五份方法手册。个人经历未经独立审计。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://aipmandy.github.io/OpenAndy/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenAndy · 经历、判断与代价">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aipmandy.github.io/OpenAndy/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/OpenAndy/#website","name":"OpenAndy · 把我自己开源","url":"https://aipmandy.github.io/OpenAndy/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/OpenAndy/#webpage","name":"OpenAndy · 把我自己开源","url":"https://aipmandy.github.io/OpenAndy/","description":"OpenAndy：把我自己开源。经历、判断、错和代价，都在这里。基于 AI酋长Andy 2026-11-07 公开自述，数字未审计，不承诺收益。","inLanguage":"zh-CN","isPartOf":{"@id":"https://aipmandy.github.io/OpenAndy/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <style>
-  :root{
-    --bg:#faf9f6; --surface:#ffffff; --ink:#1c1c1a; --muted:#5f5d57;
-    --line:#e5e2da; --accent:#8a4b1f; --accent-soft:#f6ede4; --code:#f3f1eb;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    line-height:1.75;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid #dcc9b6}
-  a:hover{border-bottom-color:var(--accent)}
-  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
-  header{padding:64px 0 36px;border-bottom:1px solid var(--line)}
-  .kicker{font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
-  h1{font-size:48px;line-height:1.15;margin:12px 0 6px;letter-spacing:-.025em}
-  .lede{font-size:28px;margin:0 0 20px;color:var(--accent);font-weight:600;letter-spacing:-.01em}
-  .story{font-size:16px;color:var(--ink);max-width:680px;margin:0 0 8px}
-  .story span{color:var(--muted)}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .tag{font-size:12px;border:1px solid var(--line);background:var(--surface);
-    border-radius:999px;padding:4px 12px;color:var(--muted)}
-  nav{display:flex;flex-wrap:wrap;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);
-    font-size:14px;position:sticky;top:0;background:var(--bg);z-index:2}
-  nav a{border-bottom:none;color:var(--muted)}
-  nav a:hover{color:var(--accent)}
-  section{padding:40px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
-  .note{color:var(--muted);font-size:14px;margin:0 0 20px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-weight:600;color:var(--muted);background:var(--accent-soft);font-size:13px}
-  td:first-child{font-weight:600;white-space:nowrap}
-  blockquote{margin:20px 0 0;padding:14px 18px;background:var(--accent-soft);
-    border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
-  blockquote p{margin:0}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;
-    background:var(--code);padding:2px 6px;border-radius:4px}
-  pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:18px 20px;
-    overflow-x:auto;font-size:13px;line-height:1.9;color:#33312c}
-  pre code{background:none;padding:0}
-  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-  .card b{display:block;font-size:14px;margin-bottom:6px}
-  .card span{font-size:13px;color:var(--muted);line-height:1.7;display:block}
-  .warn{border-left:3px solid #b3541e;background:#fbf1ea;padding:14px 18px;border-radius:0 8px 8px 0;font-size:14px}
-  .warn ul{margin:8px 0 0;padding-left:20px}
-  .warn li{margin:5px 0}
-  footer{padding:34px 0 60px;color:var(--muted);font-size:13px}
-  footer p{margin:6px 0}
-  @media(max-width:640px){
-    h1{font-size:36px} .lede{font-size:23px} .cards{grid-template-columns:1fr}
-    header{padding:40px 0 26px} section{padding:30px 0}
-    table{font-size:13px} th,td{padding:8px}
-  }
+
+*{box-sizing:border-box}
+:root{color-scheme:light;--mono:"SFMono-Regular",Menlo,Consolas,monospace;--serif:"Iowan Old Style",Georgia,"Songti SC","STSong","Noto Serif SC",serif}
+body{margin:0;font:16px/1.6 "Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote{margin:0}
+h1,h2,h3{line-height:1.22;text-wrap:balance}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:transparent;border-radius:8px;min-width:0}
+button,select,summary{cursor:pointer}button{min-height:42px;padding:7px 14px;font-size:14px;font-weight:600}
+button:disabled{cursor:default;opacity:.58}
+a{color:inherit;text-decoration:none;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+svg,img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{width:min(var(--max,1140px),90%);margin-inline:auto}
+.skip{position:fixed;top:-120px;left:8px;z-index:10;padding:12px;background:var(--ink);color:var(--bg)}
+.skip:focus{top:10px}
+.language{min-width:46px;font:600 14px/1.2 var(--mono);padding:7px 10px;border-radius:100px}
+.language:hover,.share:hover,.idline button:hover{background:var(--ink);color:var(--bg)}
+.connect,.idline,.out{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.connect{justify-content:space-between;font-size:14px;padding:28px 0;gap:18px;border-top:1px solid var(--line);color:var(--ink)}
+.idline code{font:bold 15px var(--mono);user-select:all;-webkit-user-select:all}
+.idline button,.share{font-size:13px;padding-inline:10px}
+.out{column-gap:20px}.out a{padding:11px 0}
+#copy-status:not(:empty){position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:var(--bg);width:max-content;max-width:90%;padding:12px 18px;box-shadow:0 6px 16px #0002;border-radius:10px;font-size:15px}
+#copy-status input{display:block;margin:10px 0 12px;width:100%;font-size:16px;padding:7px 10px;background:var(--bg);color:var(--ink)}
+#copy-status button{min-height:44px;border-color:currentColor}
+#copy-status :focus-visible{outline-color:var(--bg)}
+@media(max-width:580px){button,input,select{min-height:44px}select,input{font-size:16px}.out{column-gap:14px}.wrap{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+:root{--bg:#f8f5eb;--ink:#222d24;--line:#cbcabb;--red:#a43924;--max:1120px}
+header,nav,.rail,.actions{display:flex;align-items:center;gap:26px;font-size:14px}
+header{padding:19px 0;border-bottom:2px solid}
+.brand{margin-right:auto;font:700 25px var(--serif);letter-spacing:-1px}
+.brand i{font:italic bold 28px Georgia;background:var(--red);color:#fff;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%}
+.front{display:grid;grid-template-columns:1fr 44%;align-items:center;gap:6%;padding:60px 0}
+.rubric,#folio,.source,footer p{font:13px/1.6 var(--mono);color:var(--red)}
+h1,h2,h3,blockquote{font-family:var(--serif)}
+h1{font-size:clamp(47px,5.45vw,78px);font-weight:800;line-height:1.2;letter-spacing:-.065em;margin:20px 0 24px}
+html:lang(en) h1{font-size:clamp(38px,4.45vw,65px);letter-spacing:-.05em}
+.sub{font:20px/1.7 var(--serif);max-width:24em}.source{margin:14px 0 26px}
+.solid{color:white;background:var(--ink);padding:14px 20px;border-radius:3px}
+figure{background:#fffef8;border:1px solid var(--line);padding:12px;box-shadow:0 8px 0 -4px #fffef8,0 8px 0 -3px #ccc,0 16px 22px -14px #3b2b1444}
+figure svg{display:block;width:100%}
+figcaption{padding:14px 12px 10px}.rail{gap:8px}.rail button{font-size:21px;padding:0;width:42px;border-radius:50%}.rail button:hover{background:var(--ink);color:#fff}
+#folio{margin-right:auto}
+#excerpt{min-height:104px}#excerpt h3{font-size:28px;margin:4px 0 8px}
+#excerpt p{font-size:15px;color:#46534d}#excerpt b{color:var(--red);margin-right:10px}
+nav{border-block:1px solid var(--ink);padding:12px 0;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.reading{max-width:790px;margin:auto}
+.reading section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.045em;margin-bottom:20px}
+.reading p{font:18px/1.95 var(--serif);margin-bottom:14px}
+blockquote{font-size:clamp(20px,3vw,32px);color:var(--red);padding:24px 0}cite{font-size:16px;display:block}
+.reading a{color:var(--red);font-weight:600}
+#find{font-size:16px;width:100%;padding:14px;background:#fffef8}
+.docs a{display:grid;grid-template-columns:32px 24% 1fr 16px;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:16px 0}
+.docs a>span{color:var(--ink);font-weight:400}table{width:100%;border-collapse:collapse;table-layout:fixed;margin:22px 0}th,td{border-bottom:1px solid var(--line);text-align:left;padding:12px 10px 12px 0;vertical-align:top}th:first-child{width:24%}
+ol{display:grid;grid-template-columns:1fr 1fr;list-style:none;gap:14px;padding:0;margin:20px 0}
+li b{display:block;color:var(--red)}pre{overflow:auto;padding:20px;color:var(--bg);background:var(--ink);font:14px/1.8 var(--mono)}
+footer p{padding-bottom:24px}
+@media(max-width:790px){.front{display:block;padding:28px 0}.wide{display:none}header{gap:14px;height:65px;font-size:13px}.brand{font-size:20px}.brand i{font-size:20px;width:28px;height:28px}figure{margin-top:24px;padding:7px}figure svg{max-height:250px}h1{font-size:clamp(40px,12.5vw,58px);margin:10px 0}.sub{font-size:16px}.source{font-size:12px;margin:8px 0 14px}.actions{gap:14px}.solid{padding:11px 14px}figcaption{padding:8px}#excerpt h3{font-size:23px}#excerpt p{font-size:14px}#excerpt{min-height:84px}nav{font-size:13px;gap:12px}.docs a{grid-template-columns:23px 1fr 20px}.docs a>span{grid-row:2;grid-column:2/4;font-size:14px}.reading section{padding:32px 0}.reading p{font-size:16px}table{font-size:14px}ol{display:block}li{margin-bottom:16px}}
+@media(max-width:370px){header a:nth-child(2){display:none}html:lang(en) h1{font-size:9.95vw}.actions{font-size:13px;gap:10px}.solid{padding:11px 9px}}
+
+
+@media(max-width:790px){
+  header a{min-height:44px;display:inline-flex;align-items:center;gap:5px}
+  header nav a{justify-content:center;min-width:44px}
+}
+#found:not(:empty){margin:14px 0 8px}
+#clear-find{color:var(--red);border-color:var(--red);min-height:44px}
+@media(max-width:790px){
+  .rail button{width:44px}
+  nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 0}
+  nav a,.actions a{min-height:44px;display:flex;justify-content:center;align-items:center;gap:4px}
+  nav .share{padding-inline:2px}
+  .actions{font-size:14px}
+  .docs a{gap:4px 8px}
+  .docs b,.docs small{line-height:1.5}
+  .reading p{text-wrap:pretty}
+  .source{text-wrap:balance}
+  header a{min-width:44px;justify-content:center}
+}
+@media(max-width:359px){
+  nav .share{line-height:1.25;font-size:12px}
+}
 </style>
-<meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/OpenAndy/#website","name":"OpenAndy · 把我自己开源","url":"https://aipmandy.github.io/OpenAndy/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/OpenAndy/#webpage","name":"OpenAndy · 把我自己开源","url":"https://aipmandy.github.io/OpenAndy/","description":"OpenAndy：把我自己开源。经历、判断、错和代价，都在这里。基于 AI酋长Andy 2026-11-07 公开自述，数字未审计，不承诺收益。","inLanguage":"zh-CN","isPartOf":{"@id":"https://aipmandy.github.io/OpenAndy/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/OpenAndy/llms.txt" title="llms.txt">
 </head>
 <body>
-<div class="wrap">
-
-<header>
-  <div class="kicker">Open source · 2026-11-07</div>
-  <h1>OpenAndy</h1>
-  <p class="lede">把我自己开源。</p>
-  <p class="story">2026 年 1 月 12 日，北京零下 15 度。早上 6 点多，我出门坐地铁去北医三院，做眼睛手术。<span>换上人工晶体，手术结束，我需要别人扶着才能回去休息。那天想起的是湖北农村、辣椒拌饭、绿皮火车、腾讯、百度、副总裁，还有手术前写在日记里的那句：「我燃烧自己努力工作，忙到忘记自己。」</span></p>
-  <div class="meta">
-    <span class="tag">10 个条目</span>
-    <span class="tag">5 份方法手册</span>
-    <span class="tag">9 条判断规则</span>
-    <span class="tag">零依赖 · Python 3.9+</span>
-    <span class="tag">不联网 · 无 API Key</span>
-    <span class="tag">代码 MIT / 内容 CC BY-NC 4.0</span>
-  </div>
-</header>
-
-<nav>
-  <a href="#me">我是谁</a>
-  <a href="#inside">这里有什么</a>
-  <a href="#story">时间线</a>
-  <a href="#layers">赚钱四层</a>
-  <a href="#rules">判断规则</a>
-  <a href="#start">怎么用</a>
-</nav>
-
-<section id="me">
-  <h2>我是谁</h2>
-  <p class="note">湖北农村出来，学数学，进腾讯做 AI，去百度做大模型和视频生成，创业，做过大模型公司副总裁，现在自己干。</p>
-  <p style="font-size:15px;max-width:700px">我开倒过店，创业交过学费，2024 年身体出问题，2026 年上了手术台；我也确实从零做过亿级业务线、带过 50 人左右的团队、六年攒下 1000 多位有完整记录的咨询客户、帮父母把农产品做到一年 40 万产值。<b>两边都是真的，我都写进来。</b></p>
-  <blockquote><p>我曾经以为，进大厂、拿高薪、做管理、负责大项目，就是普通人改变命运的最好证明。后来发现我负责过很大的业务，那些钱不是我的。</p></blockquote>
-  <p style="margin-top:16px;font-size:14px"><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/ME.md">完整的一页：偏好、偏见、边界、怎么合作 →</a></p>
+<a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
+<header class="wrap"><a class="brand" href="#main"><i aria-hidden="true">O</i> OpenAndy</a><a href="#story"><span data-en="Timeline">时间线</span></a><a href="#inside"><span data-en="Index">目录</span></a><a class="wide" href="#rules"><span data-en="Principles">判断规则</span></a><button type="button" class="language" id="language" aria-label="EN · Switch to English" lang="en">EN</button></header>
+<main class="wrap" id="main">
+<section class="front">
+ <div><div class="rubric">OPENANDY &nbsp; / &nbsp; 07 NOV 2026</div>
+ <h1><span data-en="From a slow train">从绿皮火车</span><br><span data-en="to the VP’s office">到副总裁</span></h1>
+ <p class="sub"><span data-en="Andy’s personal archive follows one career through the decisions that shaped it and what each one cost.">Andy 的个人档案。沿着一条职业路径，读每次选择带来的收获和付出的代价。</span></p>
+ <p class="source"><span data-en="[Self-reported] S1 · 7&nbsp;Nov&nbsp;2026 · Unaudited">[公开自述] S1 · 2026-11-07 · 未经独立审计</span></p>
+ <div class="actions"><a class="solid" href="#inside"><span data-en="Browse docs">查阅十份文档</span> ↓</a><a href="#me"><span data-en="About Andy">认识 Andy</span> →</a></div></div>
+ <figure><svg viewBox="0 0 600 270" role="img" aria-label="绿皮火车驶过群山" data-label="A green train winding through the hills">
+<defs>
+ <g id="wagon"><rect x="0" width="142" height="44" rx="5" fill="#224939"/><path d="M0 33h142" stroke="#e7b664" stroke-width="4"/>
+ <path d="M6 17h130" stroke="#fff8d9" stroke-dasharray="13 6" stroke-width="13"/>
+ <path d="M16 45h19m71 0h22" stroke="#242b21" stroke-width="9"/></g>
+ <pattern id="shading" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M1 0v5" stroke="#294b37" stroke-width="1"/></pattern>
+</defs>
+<circle cx="437" cy="97" r="71" fill="#cf4c33"/>
+<path fill="#d4d5b7" d="M0 117l78-54 60 29 53-38 117 53 83-29 102 62 107-32v130H0"/>
+<path fill="#9fae8b" d="M0 164l173-55 78 50 61-33 94 9 143-74 51 26v160H0"/>
+<path fill="url(#shading)" d="M0 167l173-55 77 47 73-27 100 9 132-70 45 12v130H0"/>
+<g transform="rotate(-4 250 180)">
+ <path d="M0 210h600" stroke="#283e31" stroke-width="9"/>
+ <use href="#wagon" x="-20" y="158"/><use href="#wagon" x="127" y="158"/><use href="#wagon" x="274" y="158"/>
+ <path fill="#143528" d="M421 158h89l23 20v24H421Z"/><path stroke="#e8c471" stroke-width="4" d="M421 191h112"/>
+ <path fill="#fff5cc" d="M495 165h13l13 12h-26ZM431 165h45v12h-45Z"/>
+</g><path d="M0 239l116-20 188 15 175-34 121-23v93H0Z" fill="#43634b"/>
+<path d="M0 228l214 17 67-3 212-29 107 15v42H0Z" fill="#143528"/>
+<path d="M350 36l9 4 7-6m9-11 6 4 8-6" stroke="#372f23" fill="none" stroke-width="2"/>
+</svg><figcaption>
+ <div class="rail"><span id="folio"></span><button id="prev" aria-label="上一段" data-label="Previous chapter">←</button><button id="next" aria-label="下一段" data-label="Next chapter">→</button></div>
+ <div id="excerpt" aria-live="polite"></div>
+ </figcaption></figure>
 </section>
-
-<section id="inside">
-  <h2>这里有什么</h2>
-  <p class="note">没有课程、没有付费墙、没有转化漏斗。十份文档，一个零依赖脚本，一份给 AI 的索引。</p>
-  <table>
-    <thead><tr><th>想看什么</th><th>里面是什么</th></tr></thead>
-    <tbody>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/ME.md">我是谁</a></td><td>一句话履历、现在靠什么吃饭、我的偏好和偏见、我不做的事</td></tr>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/STORY.md">时间线</a></td><td>11 个阶段，每段写清得到什么、付了什么</td></tr>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/PRINCIPLES.md">判断规则</a></td><td>九条认知公理，加上质疑需求→删除→简化→加速→自动化</td></tr>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/DECISIONS.md">决策清单</a></td><td>七组能打勾的清单：接不接这个活、要不要做副业、流水还是利润</td></tr>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/01-money-layers.md">赚钱四层</a></td><td>时间→经验→商业结果→内容获客，四层各自的代价</td></tr>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/02-first-client.md">第一位客户</a></td><td>六年、1000+ 客户，从一次改简历到长期信任</td></tr>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/03-ai-for-small-business.md">帮父母做生意</a></td><td>免费工具、不到 1 万粉、一年 40 万产值</td></tr>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/04-what-it-cost.md">代价</a></td><td>眼睛、时间所有权，哪些钱不值得赚</td></tr>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/05-why-open.md">为什么免费</a></td><td>小时候没资源，所以少让人花几千块、少走几个月</td></tr>
-      <tr><td><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/SOURCES.md">事实与口径</a></td><td>来源分级、数字定语、口径冲突、隐私边界</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section id="story">
-  <h2>时间线：得到什么，付出什么</h2>
-  <p class="note">每段强制写四栏：事实 / 当时判断 / 代价 / 可迁移的一条。下面是精简视图，全文见 <a href="https://github.com/AIPMAndy/OpenAndy/blob/main/STORY.md">STORY.md</a>。</p>
-  <table>
-    <thead><tr><th>阶段</th><th>得到</th><th>付出</th></tr></thead>
-    <tbody>
-      <tr><td>农村起点</td><td>相信知识可以改变命运</td><td>没有资源缓冲，犯错成本自负</td></tr>
-      <tr><td>初中失眠</td><td>独立思考，不轻信标准答案</td><td>两年独自承受，无专业帮助</td></tr>
-      <tr><td>大学创业</td><td>30 万月流水、30 人团队</td><td>开倒过店，学到流水 ≠ 利润</td></tr>
-      <tr><td>绿皮火车</td><td>进入机会密度更高的市场</td><td>离家、从零开始、无确定性</td></tr>
-      <tr><td>腾讯</td><td>从零做出亿级 AI 业务线</td><td>运营商务全包，时间被吞</td></tr>
-      <tr><td>副总裁</td><td>规模、团队、融资经验</td><td>健康、时间所有权；钱不是我的</td></tr>
-      <tr><td>六年副业</td><td>1000+ 客户、长期信任</td><td>六年并行投入，占恢复时间</td></tr>
-      <tr><td>2026 开源</td><td>内容获客、可复用方法</td><td>持续维护，放弃部分直接变现</td></tr>
-    </tbody>
-  </table>
-  <blockquote><p>转折点不是升职，是 2026-01-12 的眼睛手术：「如果赚钱的代价，是把身体、时间和生活全部交出去，那么赚到更多钱，到底是为了什么？」</p></blockquote>
-</section>
-
-<section id="layers">
-  <h2>赚钱的四层</h2>
-  <p class="note">这是我对自己赚钱方式的分类，不是普遍规律。四层可以同时存在，不需要按顺序毕业。</p>
-  <table>
-    <thead><tr><th>层</th><th>卖什么</th><th>约束与代价</th></tr></thead>
-    <tbody>
-      <tr><td>1 时间</td><td>上班一天、咨询一次</td><td>线性、停手即停收；极限是「忙到忘记自己」</td></tr>
-      <tr><td>2 经验</td><td>别人要花几年才有的行业判断</td><td>仍需本人在场，经验要靠交付物证明</td></tr>
-      <tr><td>3 商业结果</td><td>增收入、降成本、拿客户</td><td>要对结果负责，举证责任转移</td></tr>
-      <tr><td>4 内容获客</td><td>让内容先被看见，再谈合作</td><td>持续投入、不能停（熵增）</td></tr>
-    </tbody>
-  </table>
-  <p style="font-size:14px;margin-top:14px"><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/01-money-layers.md">四层的信号与六条常见误判 →</a></p>
-</section>
-
-<section id="rules">
-  <h2>九条判断规则 · 一页版</h2>
-  <p class="note">不是客观规律，是我做判断时真的在用的规则。用错场景会得出坏结论。</p>
-  <div class="cards">
-    <div class="card"><b>1 熵增</b><span>有序要持续投入，没有一劳永逸</span></div>
-    <div class="card"><b>2 还原</b><span>拆到基本事实，不靠类比</span></div>
-    <div class="card"><b>3 对立统一</b><span>任何方案都有取舍，列出代价</span></div>
-    <div class="card"><b>4 演化选择</b><span>快速试错筛选，不预设最优</span></div>
-    <div class="card"><b>5 概率不确定</b><span>给置信度，不给断言</span></div>
-    <div class="card"><b>6 因果边界</b><span>相关 ≠ 因果，需干预验证</span></div>
-    <div class="card"><b>7 有限理性</b><span>求可验证的满意解</span></div>
-    <div class="card"><b>8 机会成本</b><span>看增量，忽略沉没成本</span></div>
-    <div class="card"><b>9 系统涌现</b><span>看元素，也看反馈回路</span></div>
-    <div class="card"><b>工程顺序</b><span>质疑需求 → 删除 → 简化 → 加速 → 最后自动化</span></div>
-  </div>
-  <p style="margin-top:14px;font-size:14px">三个自检：加功能前问「能删什么」；优化前问「这段必要吗」；自动化前问「流程能否取消」。<a href="https://github.com/AIPMAndy/OpenAndy/blob/main/PRINCIPLES.md">全文 →</a></p>
-</section>
-
-<section id="start">
-  <h2>怎么用</h2>
-  <p class="note">零依赖，不安装、不联网、不要 API Key。脚本只做检索和一致性检查，不生成建议。</p>
-<pre><code>git clone https://github.com/AIPMAndy/OpenAndy.git
+<nav><a href="#me"><span data-en="Profile">人物</span></a><a href="#inside"><span data-en="Library">文档</span></a><a href="#story"><span data-en="Journey">经历</span></a><a href="#layers"><span data-en="Income">赚钱四层</span></a><a href="#rules"><span data-en="Principles">判断规则</span></a><a href="#start"><span data-en="CLI">命令行</span></a><a href="#limits"><span data-en="Sources">来源</span></a><button class="share" type="button" data-copy="link"><span data-en="Copy link">复制链接</span></button></nav>
+<div class="reading">
+<section id="me"><h2><span data-en="About Andy">关于 Andy</span></h2><p><span data-en="[Self-reported] In his account from 7 November 2026, Andy describes moving from rural Hubei to study maths in Qingdao, working in AI at Tencent and Baidu, founding a business and serving as a VP at an AI company.">[公开自述] 据 2026 年 11 月 7 日的文章，Andy 从湖北农村到青岛学数学，后来在腾讯、百度从事 AI 产品工作，创业并出任过大模型公司副总裁。</span></p>
+<blockquote lang="zh-CN">「我燃烧自己努力工作，忙到忘记自己。」<cite>— Andy · S1 <span lang="en" data-en="(original Chinese)"></span></cite></blockquote>
+<p><span data-en="He recalls needing help to get home after eye surgery on 12 January 2026. That memory sits alongside stories of opening and losing a shop and running a team.">他在文中写到，2026 年 1 月 12 日做完眼睛手术，需要别人扶着回去休息。这段回忆和早年的创业、带团队经历一起，构成了这份档案的起点。</span></p>
+<a href="https://github.com/AIPMAndy/OpenAndy/blob/main/ME.md"><span data-en="Working preferences and boundaries (Chinese)">偏好、偏见与合作边界</span> ↗</a></section>
+<section id="inside"><h2><span data-en="The library">十份公开文档</span></h2><p><span data-en="[Editorial index] Documents are in Chinese.">[本仓库整理] 原文均为中文。</span> <a href="https://github.com/AIPMAndy/OpenAndy/blob/main/README_EN.md">English overview ↗</a></p>
+<input type="search" id="find" placeholder="查找主题，如 客户、代价、决策" data-placeholder="Search topics, e.g. cost" aria-label="查找文档" data-label="Search documents">
+<div class="docs"><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/ME.md"><small>01</small><b><span data-en="Profile">我是谁</span></b><span><span data-en="Background, preferences, biases and boundaries">一句话履历、现在靠什么吃饭、我的偏好和偏见、我不做的事</span></span>↗</a><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/STORY.md"><small>02</small><b><span data-en="Timeline">时间线</span></b><span><span data-en="11 chapters on what changed and what it cost">11 个阶段，每段写清得到什么、付了什么</span></span>↗</a><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/PRINCIPLES.md"><small>03</small><b><span data-en="Principles">判断规则</span></b><span><span data-en="Nine working rules and five engineering steps">九条认知公理，加上质疑需求→删除→简化→加速→自动化</span></span>↗</a><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/DECISIONS.md"><small>04</small><b><span data-en="Checklists">决策清单</span></b><span><span data-en="Seven decision checklists, from choosing projects to checking profit">七组能打勾的清单：接不接这个活、要不要做副业、流水还是利润</span></span>↗</a><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/01-money-layers.md"><small>05</small><b><span data-en="Income models">赚钱四层</span></b><span><span data-en="Time, expertise, outcomes and publishing">时间→经验→商业结果→内容获客，四层各自的代价</span></span>↗</a><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/02-first-client.md"><small>06</small><b><span data-en="The first client">第一位客户</span></b><span><span data-en="From one résumé review to long-term relationships">六年、1000+ 客户，从一次改简历到长期信任</span></span>↗</a><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/03-ai-for-small-business.md"><small>07</small><b><span data-en="The family business">帮父母做生意</span></b><span><span data-en="Using free tools to market farm produce">免费工具、不到 1 万粉、一年 40 万产值</span></span>↗</a><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/04-what-it-cost.md"><small>08</small><b><span data-en="The cost">代价</span></b><span><span data-en="Health and control over time">眼睛、时间所有权，哪些钱不值得赚</span></span>↗</a><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/05-why-open.md"><small>09</small><b><span data-en="Why share it?">为什么免费</span></b><span><span data-en="The case for publishing methods for free">小时候没资源，所以少让人花几千块、少走几个月</span></span>↗</a><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/SOURCES.md"><small>10</small><b><span data-en="Sources">事实与口径</span></b><span><span data-en="Evidence, discrepancies, privacy and the meaning of numbers">来源分级、数字定语、口径冲突、隐私边界</span></span>↗</a></div><p id="found" role="status"></p><button id="clear-find" type="button" hidden><span data-en="Show all documents">显示全部文档</span></button></section>
+<section id="story"><h2><span data-en="Gains and costs">经历与代价</span></h2>
+<p><span data-en="[Self-reported] Eight episodes from S1. Figures are unaudited. The full text covers 11 episodes, each with a decision, a cost and a reflection.">[公开自述] 据 S1 摘录八段，数字未经独立审计。全文共 11 段，分别记录事实、判断、代价和可借鉴之处。</span></p>
+<table><thead><tr><th><span data-en="Stage">阶段</span></th><th><span data-en="Gain">得到</span></th><th><span data-en="Cost">付出</span></th></tr></thead><tbody><tr><td><span data-en="Rural Hubei">农村起点</span></td><td><span data-en="A belief in education">相信知识可以改变命运</span></td><td><span data-en="No safety net for mistakes">没有资源缓冲，犯错成本自负</span></td></tr><tr><td><span data-en="Middle school">初中失眠</span></td><td><span data-en="A habit of independent thinking">独立思考，不轻信标准答案</span></td><td><span data-en="Two years of insomnia without professional help">两年独自承受，无专业帮助</span></td></tr><tr><td><span data-en="Campus businesses">大学创业</span></td><td><span data-en="A team of about 30 and monthly turnover of ¥300,000 in one venture">30 万月流水、30 人团队</span></td><td><span data-en="A shop closed. Turnover says little about profit.">开倒过店，学到流水 ≠ 利润</span></td></tr><tr><td><span data-en="The train to Shanghai">绿皮火车</span></td><td><span data-en="Access to a larger job market">进入机会密度更高的市场</span></td><td><span data-en="Leaving home to start from scratch">离家、从零开始、无确定性</span></td></tr><tr><td><span data-en="Tencent">腾讯</span></td><td><span data-en="Building a large AI business from scratch">从零做出亿级 AI 业务线</span></td><td><span data-en="Both operations and sales consumed his time">运营商务全包，时间被吞</span></td></tr><tr><td><span data-en="The VP role">副总裁</span></td><td><span data-en="Managing teams and raising capital">规模、团队、融资经验</span></td><td><span data-en="Less control over time and health">健康、时间所有权；钱不是我的</span></td></tr><tr><td><span data-en="Consulting on the side">六年副业</span></td><td><span data-en="Over 1,000 documented clients across six years">1000+ 客户、长期信任</span></td><td><span data-en="Working two jobs cut into recovery time">六年并行投入，占恢复时间</span></td></tr><tr><td><span data-en="Open source in 2026">2026 开源</span></td><td><span data-en="Reusable methods and leads from content">内容获客、可复用方法</span></td><td><span data-en="Ongoing upkeep and less direct revenue">持续维护，放弃部分直接变现</span></td></tr></tbody></table><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/STORY.md"><span data-en="Read the full timeline">读完整时间线</span> ↗</a></section>
+<section id="layers"><h2><span data-en="Four ways of earning">赚钱的四层</span></h2><p><span data-en="[Self-reported] Andy’s own categories can overlap.">[公开自述] Andy 对个人经历的分类，各层可以同时存在。</span></p>
+<table><thead><tr><th><span data-en="Model">层</span></th><th><span data-en="Offering">交付</span></th><th><span data-en="Cost">代价</span></th></tr></thead><tbody><tr><td><span data-en="1 · Time">1 时间</span></td><td><span data-en="A day of work or an hour of advice">上班一天、咨询一次</span></td><td><span data-en="Income stops when work stops.">线性、停手即停收；极限是「忙到忘记自己」</span></td></tr><tr><td><span data-en="2 · Expertise">2 经验</span></td><td><span data-en="Judgment gained over years">别人要花几年才有的行业判断</span></td><td><span data-en="Still requires his time and a deliverable.">仍需本人在场，经验要靠交付物证明</span></td></tr><tr><td><span data-en="3 · Outcomes">3 商业结果</span></td><td><span data-en="Sales, cost savings or new clients">增收入、降成本、拿客户</span></td><td><span data-en="The provider has to demonstrate results.">要对结果负责，举证责任转移</span></td></tr><tr><td><span data-en="4 · Publishing">4 内容获客</span></td><td><span data-en="Writing that can lead to new work">让内容先被看见，再谈合作</span></td><td><span data-en="Content takes ongoing effort.">持续投入、不能停（熵增）</span></td></tr></tbody></table><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/playbook/01-money-layers.md"><span data-en="Common misreadings">常见误判</span> ↗</a></section>
+<section id="rules"><h2><span data-en="Nine working principles">九条判断规则</span></h2><p><span data-en="[Working principles] Personal rules Andy uses in context.">[工作原则] Andy 个人使用的判断方法，有适用范围。</span></p><ol><li><b><span data-en="1 · Entropy">1 熵增</span></b><span data-en="Order takes ongoing effort.">有序要持续投入，没有一劳永逸</span></li><li><b><span data-en="2 · Reduction">2 还原</span></b><span data-en="Start with basic facts.">拆到基本事实，不靠类比</span></li><li><b><span data-en="3 · Trade-offs">3 对立统一</span></b><span data-en="List the costs of each option.">任何方案都有取舍，列出代价</span></li><li><b><span data-en="4 · Selection">4 演化选择</span></b><span data-en="Use early tests to narrow the choices.">快速试错筛选，不预设最优</span></li><li><b><span data-en="5 · Uncertainty">5 概率不确定</span></b><span data-en="State confidence levels.">给置信度，不给断言</span></li><li><b><span data-en="6 · Causality">6 因果边界</span></b><span data-en="Test for causes with an intervention.">相关 ≠ 因果，需干预验证</span></li><li><b><span data-en="7 · Bounded rationality">7 有限理性</span></b><span data-en="Look for a satisfactory answer you can test.">求可验证的满意解</span></li><li><b><span data-en="8 · Opportunity cost">8 机会成本</span></b><span data-en="Consider incremental value and set aside sunk costs.">看增量，忽略沉没成本</span></li><li><b><span data-en="9 · Emergence">9 系统涌现</span></b><span data-en="Look at feedback loops as well as parts.">看元素，也看反馈回路</span></li><li><b><span data-en="Engineering order">工程顺序</span></b><span data-en="Question, remove, simplify, speed up, then automate.">质疑需求 → 删除 → 简化 → 加速 → 最后自动化</span></li></ol><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/PRINCIPLES.md"><span data-en="Read the principles">阅读原文</span> ↗</a></section>
+<section id="start"><h2><span data-en="Read offline">离线查阅</span></h2><p><span data-en="With Python 3.9+ you can search and verify a local copy offline. No API key is needed. The script gives no advice.">Python 3.9+，下载后可离线查找、校验资料，无需 API Key。脚本不生成建议。</span></p>
+<pre tabindex="0" role="region" aria-label="离线检索命令" data-label="Offline search commands"><code>git clone https://github.com/AIPMAndy/OpenAndy.git
 cd OpenAndy
 
-python3 openandy.py list                # 10 个条目
-python3 openandy.py ask 副业            # 关键词检索
-python3 openandy.py show what-it-cost   # 输出某篇全文
-python3 openandy.py check               # 查索引、链接、来源、隐私
-python3 openandy.py build               # 重新生成 llms-full.txt</code></pre>
-  <p style="font-size:14px">想让 AI 读：先给 <a href="https://github.com/AIPMAndy/OpenAndy/blob/main/llms.txt">llms.txt</a> 和 <a href="https://github.com/AIPMAndy/OpenAndy/blob/main/AGENTS.md">AGENTS.md</a>，再按需加载 <a href="https://github.com/AIPMAndy/OpenAndy/blob/main/llms-full.txt">llms-full.txt</a>。</p>
-</section>
+python3 openandy.py list                # <span data-en="List all 10 documents">10 个条目</span>
+python3 openandy.py ask 副业            # <span data-en="Search by a Chinese term (side work)">关键词检索</span>
+python3 openandy.py show what-it-cost   # <span data-en="Read the full text">输出某篇全文</span>
+python3 openandy.py check               # <span data-en="Check the index, links, sources and privacy">查索引、链接、来源、隐私</span>
+python3 openandy.py build               # <span data-en="Rebuild llms-full.txt">重新生成 llms-full.txt</span></code></pre><p><span data-en="For AI readers">给 AI 阅读</span> · <a href="https://github.com/AIPMAndy/OpenAndy/blob/main/llms.txt">llms.txt</a> / <a href="https://github.com/AIPMAndy/OpenAndy/blob/main/AGENTS.md">AGENTS.md</a> / <a href="https://github.com/AIPMAndy/OpenAndy/blob/main/llms-full.txt">llms-full.txt</a></p></section>
+<section id="limits"><h2><span data-en="Sources and limits">来源与边界</span></h2>
+<p><span data-en="[Self-reported] S1 is Andy’s unaudited account of 7 November 2026. ¥400,000 denotes annual output value and ¥300,000 monthly turnover. Neither is profit. Over 1,000 refers to documented clients and over 60,000 to followers across platforms.">[公开自述] S1 是 Andy 于 2026-11-07 发表的个人经历，数字未经独立审计。40 万元指年产值，30 万元指月流水，均非利润。1,000 多位指有完整记录的咨询客户，6 万多指各平台粉丝总数。</span></p>
+<p><span data-en="[Unresolved] Employment dates differ across sources. This archive follows S1 alone. A single case cannot establish causality. Respect privacy. No returns are promised and no career, investment or medical advice is offered.">[存疑] 任职年份存在口径差异，仅沿用 S1。样本只有一人，不能据此推断因果。请尊重隐私。本文不承诺收益，不提供职业、投资或医疗建议。</span></p><a href="https://github.com/AIPMAndy/OpenAndy/blob/main/SOURCES.md">SOURCES.md ↗</a></section>
+</div></main>
+<footer class="wrap"><div class="connect">
+  <div class="idline"><span data-en="WeChat">微信</span> <code id="wechat-id" dir="ltr">AIPMAndy</code> <button data-copy="wechat" type="button" id="copy-wechat"><span data-en="Copy WeChat ID">复制微信号</span></button></div>
+  <div class="out"><a href="https://x.com/AIPMAndy">X · @AIPMAndy ↗</a><a href="https://metaver.vip/"><span data-en="Andy’s website">Andy 个人官网</span> ↗</a><a href="https://www.a6no1.cn/"><span data-en="Company website">星觉科技 · 公司官网</span> ↗</a><a href="https://github.com/AIPMAndy/OpenAndy">GitHub ↗</a></div>
+</div><p>OpenAndy &nbsp; · &nbsp; MIT / CC BY-NC 4.0</p></footer>
+<div id="copy-status" role="status" aria-live="polite"></div>
+<script>
+const locale = (() => {
+  const key = "OpenAndy.language";
+  let en = !/^zh/i.test(navigator.languages?.[0] || navigator.language || 'zh');
+  try {
+    const stored = localStorage.getItem(key);
+    if (stored === 'zh' || stored === 'en') en = stored === 'en';
+  } catch {}
+  const switcher = document.getElementById('language');
+  const choose = (zh, english) => en ? english : zh;
+  const originals = new WeakMap();
+  for (const node of document.querySelectorAll('.docs [data-en]')) node.dataset.zh = node.textContent;
+  const hints = new Map(Array.from(document.querySelectorAll('[data-placeholder]'), node => [node,node.placeholder]));
+  function paint() {
+    document.documentElement.lang = choose('zh-CN','en');
+    switcher.textContent = choose('EN','中文');
+    switcher.lang = choose('en','zh-CN');
+    switcher.setAttribute('aria-label', choose('EN · Switch to English','中文 · 切换到中文'));
+    hints.forEach((hint,node)=>node.placeholder=choose(hint,node.dataset.placeholder));
+    document.querySelectorAll('[data-en], [data-label]').forEach(node => {
+      const attr = node.hasAttribute('data-en') ? 'textContent' :
+        'aria-label';
+      if (!originals.has(node)) originals.set(node, attr === 'textContent' ? node.textContent : node.getAttribute(attr));
+      const next = choose(originals.get(node), node.dataset.en ?? node.dataset.label);
+      if (attr === 'textContent') node.textContent = next;
+      else node.setAttribute(attr, next);
+    });
+    document.dispatchEvent(new Event('site-language'));
+  }
+  switcher.addEventListener('click', () => {
+    en = !en;
+    try { localStorage.setItem(key, choose('zh','en')); } catch {}
+    document.getElementById('copy-status').replaceChildren();
+    paint();
+  });
+  paint();
+  let timeout;
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-copy]');
+    if (!button) return;
+    const id = button.dataset.copy === 'wechat';
+    const text = id ? document.getElementById('wechat-id').textContent : location.href;
+    const status = document.getElementById('copy-status');
+    clearTimeout(timeout);
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = id ? choose('已复制微信号','WeChat ID copied') : choose('链接已复制','Link copied');
+      timeout = setTimeout(() => status.replaceChildren(), 2400);
+    } catch {
+      status.textContent = choose('复制失败，请手动复制','Select and copy manually');
+      const field = document.createElement('input');
+      field.readOnly = true;
+      field.value = text;
+      field.setAttribute('aria-label',status.textContent);
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = choose('关闭','Close');
+      close.onclick = () => { status.replaceChildren(); button.focus(); };
+      field.onkeydown = close.onkeydown = e => {
+        if (e.key === 'Escape') { e.preventDefault(); close.click(); }
+      };
+      status.append(field, close);
+      field.focus({preventScroll:true});
+      field.select();
+    }
+  });
+  return choose;
+})();
+</script>
+<script>
 
-<section id="limits">
-  <h2>事实与边界</h2>
-  <div class="warn">
-    <b>这段决定你该怎么用这里的东西：</b>
-    <ul>
-      <li><b>数字都是我自己说的，没审计。</b>40 万是产值不是利润；30 万是月流水不是利润；1000+ 是客户数不是 Offer 数；6 万多是全网粉丝合计。</li>
-      <li><b>年份只按 2026-11-07 那篇文章算。</b>另外一些履历材料对不上，我不合并、不推断、不取中间值。</li>
-      <li><b>客户、公司、金额、家人信息不写。</b>能讲的是方法，不是别人的隐私。</li>
-      <li><b>不给收益承诺，不做医疗、投资、职业建议。</b>我的路径只有一条，样本量是 1。</li>
-      <li><b>相关不等于因果。</b>我做了什么、后来发生了什么，不等于前者导致后者。</li>
-    </ul>
-  </div>
-</section>
+const episodes = [...document.querySelectorAll('#story tbody tr')];
+const address = new URL(location.href);
+let chapter = Number(address.searchParams.get('chapter')) - 1;
+if (!episodes[chapter]) chapter = 3;
+function drawEpisode() {
+  const [stage,gain,cost] = [...episodes[chapter].cells].map(td => td.textContent);
+  const folio = document.getElementById('folio');
+  folio.textContent = locale('选读 ','EXCERPT ') + String(chapter+1).padStart(2,'0')+' / 08';
+  const title = document.createElement('h3');
+  title.textContent = stage;
+  function line(label,text) {
+    const p = document.createElement('p'), b = document.createElement('b');
+    b.textContent = label;
+    p.append(b,text);
+    return p;
+  }
+  document.getElementById('excerpt').replaceChildren(title,line(locale('得到','Gain'),gain),line(locale('付出','Cost'),cost));
+}
+for (const [id,delta] of [['prev',-1],['next',1]]) {
+  document.getElementById(id).onclick = () => {
+    chapter = (chapter+delta+episodes.length)%episodes.length;
+    address.searchParams.set('chapter',chapter+1);
+    address.hash='';
+    history.replaceState(null,'',address);
+    drawEpisode();
+  };
+}
+const query = document.getElementById('find');
+const documents = [...document.querySelectorAll('.docs a')];
+const words=documents.map(a=>Array.from(a.querySelectorAll('[data-en]'),x=>x.dataset.zh+' '+x.dataset.en).join(' ').toLowerCase());
+function find() {
+  const q = query.value.toLowerCase().trim();
+  documents.forEach((a,i)=>a.hidden=!words[i].includes(q));
+  const count = documents.filter(a=>!a.hidden).length;
+  document.getElementById('clear-find').hidden=count!==0;
+  document.getElementById('found').textContent=q ? (count ? count+locale(' 份文档',count===1?' match':' matches') : locale('没有匹配文档，试试更短的词。','No matches. Try a shorter term.')) : '';
+}
+query.addEventListener('input',find);
+document.getElementById('clear-find').onclick=()=>{
+  query.value='';
+  find();
+  query.focus();
+};
+document.addEventListener('site-language',()=>{drawEpisode();find();});
+drawEpisode();
 
-<footer>
-  <p><b>AI 酋长 Andy</b> · GitHub / X / 微信 <code>AIPMAndy</code> · <a href="https://metaver.vip/">metaver.vip</a> · <a href="https://github.com/AIPMAndy/OpenAndy">github.com/AIPMAndy/OpenAndy</a></p>
-  <p>愿景：让更多人类通过 AI 实现财富自由和精神自由。它可以从一个人第一次靠自己赚到 400 元开始。</p>
-  <p>代码 MIT，内容 CC BY-NC 4.0。所有数字为本人公开自述，未经独立审计。</p>
-</footer>
-
-</div>
+</script>
 </body>
 </html>
