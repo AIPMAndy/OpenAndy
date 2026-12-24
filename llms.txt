@@ -19,6 +19,13 @@
 - 40 万是产值不是利润；30 万是月流水不是利润；1000+ 是有完整文档记录的客户数，不是 Offer 数；6 万多是全网粉丝合计
 - 任职年份只采用 2026-11-07 文章的口径，不与其他材料合并
 
+## 公开阅读页
+
+- [OpenAndy 首页](https://aipmandy.github.io/OpenAndy/) 的[文档目录](https://aipmandy.github.io/OpenAndy/#inside)可按主题筛选文档，再打开原文。
+- 引用[经历与代价](https://aipmandy.github.io/OpenAndy/#story)时保留 `[公开自述]` 和未经独立审计的说明，并对照[来源与边界](https://aipmandy.github.io/OpenAndy/#limits)及[来源登记](https://aipmandy.github.io/OpenAndy/SOURCES.md)核对出处。
+- [九条判断规则](https://aipmandy.github.io/OpenAndy/#rules)按 `[工作原则]` 引用，保留适用范围。
+- [离线查阅](https://aipmandy.github.io/OpenAndy/#start)列出检索命令。先读[引用规则](https://aipmandy.github.io/OpenAndy/AGENTS.md)，再从[结构化索引](https://aipmandy.github.io/OpenAndy/data/index.json)定位所需条目。
+
 ## 文档
 
 - [ME.md](https://github.com/AIPMAndy/OpenAndy/blob/main/ME.md)：我是谁、偏好、偏见、边界、怎么合作
