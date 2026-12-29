@@ -101,7 +101,7 @@ python3 openandy.py build               # 重新生成 llms-full.txt
 
 ## 关于我
 
-AI 酋长 Andy（GitHub / X / 微信：`AIPMAndy`）。前腾讯、百度 AI 产品负责人，做过大模型公司副总裁，现在自己干：面向企业做 AI + IP 获客，面向个人做高管 AI 陪跑、求职陪跑、副业陪跑。
+AI酋长Andy（GitHub / X / 微信：`AIPMAndy`）。前腾讯、百度 AI 产品负责人，做过大模型公司副总裁，现在自己干：面向企业做 AI + IP 获客，面向个人做高管 AI 陪跑、求职陪跑、副业陪跑。
 
 个人官网 [metaver.vip](https://metaver.vip/)，全部开源项目在 [GitHub](https://github.com/AIPMAndy) 和[总目录](https://aipmandy.github.io/)。
 
@@ -112,3 +112,7 @@ AI 酋长 Andy（GitHub / X / 微信：`AIPMAndy`）。前腾讯、百度 AI 产
 代码 [MIT](LICENSE)，内容 [CC BY-NC 4.0](LICENSE-CONTENT)。引用请附来源链接，保留事实分级标记；商用授权另谈。
 
 <sub>2026-11-07 · v0.1.0 · 更新记录见 [CHANGELOG.md](CHANGELOG.md)</sub>
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
