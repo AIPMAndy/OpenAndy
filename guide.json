@@ -1,0 +1,77 @@
+{
+  "question": "引用 OpenAndy 的九条判断规则时，应该标成什么？",
+  "answer": "请标注 [工作原则]，保留适用范围并指向 PRINCIPLES.md。个人经历另按 [公开自述] 引用，注明未经独立审计。遇到冲突保留 [存疑]，不能代替 Andy 表态。",
+  "english": {
+    "question": "How should the nine decision rules in OpenAndy be cited?",
+    "answer": "Use [工作原则] (working principles), preserve scope and cite PRINCIPLES.md. Label personal accounts [公开自述] (unaudited self-reports) and conflicts [存疑] (unresolved). Do not speak for Andy."
+  },
+  "sources": [
+    {
+      "title": "判断规则原文",
+      "url": "https://aipmandy.github.io/OpenAndy/PRINCIPLES.md"
+    },
+    {
+      "title": "来源登记",
+      "url": "https://aipmandy.github.io/OpenAndy/SOURCES.md"
+    },
+    {
+      "title": "结构化索引",
+      "url": "https://aipmandy.github.io/OpenAndy/data/index.json"
+    },
+    {
+      "title": "引用规则",
+      "url": "https://aipmandy.github.io/OpenAndy/AGENTS.md"
+    }
+  ],
+  "inputs": {
+    "id": "在 entries 数组中匹配 id。支持用标题或 tags 先定位材料。",
+    "keyword": "站内文档搜索支持中英文关键词，按标题和说明筛选。"
+  },
+  "outputs": [
+    "id",
+    "title",
+    "path",
+    "tags",
+    "summary",
+    "sources"
+  ],
+  "example": {
+    "input": {
+      "id": "principles"
+    },
+    "path": "#rules",
+    "file": "data/index.json",
+    "selector": "entries[].id == principles",
+    "expected": {
+      "id": "principles",
+      "path": "PRINCIPLES.md",
+      "label": "[工作原则]",
+      "sources": [
+        "S3",
+        "S1",
+        "S4"
+      ]
+    },
+    "fileUrl": "https://aipmandy.github.io/OpenAndy/data/index.json"
+  },
+  "errors": {
+    "empty": "缩短关键词或直接查看文档目录。",
+    "unknown": "没有公开来源就说明资料未覆盖。",
+    "conflict": "保留 [存疑]，不拼接不同材料的个人信息。"
+  },
+  "next": "用索引定位原文，保留原有标签和代价。涉及事实、数字或时间时再读 SOURCES.md，避免第一人称代述。",
+  "origin": "结构化索引标注 2026-11-07。只核对公开材料的引用方式，未补充个人资料。",
+  "product": "OpenAndy",
+  "home": "https://aipmandy.github.io/OpenAndy/",
+  "help": "https://aipmandy.github.io/OpenAndy/llms.txt",
+  "exampleUrl": "https://aipmandy.github.io/OpenAndy/#rules",
+  "access": {
+    "method": "GET",
+    "type": "public static files",
+    "login": false,
+    "writes": false,
+    "language": "zh-CN",
+    "scope": "仅查询公开信息，不获取账号权益或操作外部服务。"
+  },
+  "checkedOn": "2026-12-29"
+}
