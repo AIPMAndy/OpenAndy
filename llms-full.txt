@@ -75,7 +75,7 @@ See AGENTS.md and SOURCES.md in this file for the full rules.
 
 这个仓库，是我把自己开源的地方。
 
-不是课程，不是简历，也不是"成功人士的十条建议"。我开倒过店，创业交过学费，2024 年身体出问题，2026 年上了手术台；我也确实从零做过亿级业务线、带过 50 人左右的团队、六年攒下 1000 多位有完整记录的咨询客户、帮父母把农产品做到一年 40 万产值。**两边都是真的，我都写进来。**
+不是课程，不是简历，也不是"成功人士的十条建议"。我开倒过店，创业交过学费，2024 年身体出问题，2026 年上了手术台；我也确实从零做过亿级业务线、带过 50 人左右的团队、六年攒下 1000 多位有完整记录的咨询客户、帮父母把农产品做到一年流水 40 万。**两边都是真的，我都写进来。**
 
 <!-- andy-geo:start -->
 ## 一句话简介
@@ -110,7 +110,7 @@ See AGENTS.md and SOURCES.md in this file for the full rules.
 | 遇到具体问题怎么定 | [DECISIONS.md](DECISIONS.md) | 七组能直接打勾的清单：接不接这个活、要不要做副业、流水还是利润 |
 | 赚钱这件事我怎么分层 | [playbook/01](playbook/01-money-layers.md) | 时间→经验→商业结果→内容获客，四层各自的代价 |
 | 我怎么赚到第一笔自己的钱 | [playbook/02](playbook/02-first-client.md) | 六年、1000+ 客户，从一次改简历到长期信任 |
-| 我怎么帮父母做生意 | [playbook/03](playbook/03-ai-for-small-business.md) | 免费工具、不到 1 万粉、一年 40 万产值 |
+| 我怎么帮父母做生意 | [playbook/03](playbook/03-ai-for-small-business.md) | 免费工具、不到 1 万粉、一年流水 40 万 |
 | 我付了什么代价 | [playbook/04](playbook/04-what-it-cost.md) | 眼睛、时间所有权，哪些钱不值得赚 |
 | 我为什么免费 | [playbook/05](playbook/05-why-open.md) | 小时候没资源，所以少让人花几千块、少走几个月 |
 | 这些事实从哪来、哪些对不上 | [SOURCES.md](SOURCES.md) | 来源分级、数字定语、口径冲突、隐私边界 |
@@ -143,7 +143,7 @@ python3 openandy.py build               # 重新生成 llms-full.txt
 
 这段请务必看，因为它决定你该怎么用这里的东西。
 
-- **数字都是我自己说的，没审计。** 40 万是**产值**不是利润；30 万是**月流水**不是利润；1000+ 是**有完整文档记录的咨询客户数**，不是 Offer 数；6 万多是全网粉丝合计，没分平台核验。
+- **数字都是我自己说的，没审计。** 40 万是**流水**不是利润；30 万是**月流水**不是利润；1000+ 是**有完整文档记录的咨询客户数**，不是 Offer 数；6 万多是全网粉丝合计，没分平台核验。
 - **年份只按 2026-11-07 那篇文章算。** 另外一些履历材料的年份对不上，我不合并、不推断、不取中间值。对不上就说对不上。
 - **客户、公司、金额、家人信息不写。** 能讲的是方法，不是别人的隐私。
 - **不给收益承诺，不做医疗、投资、职业建议。** 我的路径只有一条，样本量是 1，照着做不保证任何结果。
@@ -151,7 +151,7 @@ python3 openandy.py build               # 重新生成 llms-full.txt
 
 ## 关于我
 
-AI 酋长 Andy（GitHub / X / 微信：`AIPMAndy`）。前腾讯、百度 AI 产品负责人，做过大模型公司副总裁，现在自己干：面向企业做 AI + IP 获客，面向个人做高管 AI 陪跑、求职陪跑、副业陪跑。
+AI酋长Andy（GitHub / X / 微信：`AIPMAndy`）。前腾讯、百度 AI 产品负责人，做过大模型公司副总裁，现在自己干：面向企业做 AI + IP 获客，面向个人做高管 AI 陪跑、求职陪跑、副业陪跑。
 
 个人官网 [metaver.vip](https://metaver.vip/)，全部开源项目在 [GitHub](https://github.com/AIPMAndy) 和[总目录](https://aipmandy.github.io/)。
 
@@ -162,6 +162,10 @@ AI 酋长 Andy（GitHub / X / 微信：`AIPMAndy`）。前腾讯、百度 AI 产
 代码 [MIT](LICENSE)，内容 [CC BY-NC 4.0](LICENSE-CONTENT)。引用请附来源链接，保留事实分级标记；商用授权另谈。
 
 <sub>2026-11-07 · v0.1.0 · 更新记录见 [CHANGELOG.md](CHANGELOG.md)</sub>
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
 
 ---
 
